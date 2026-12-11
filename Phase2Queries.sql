@@ -138,7 +138,10 @@ GO
 -- Task 7: SELECT #2: LIKE with ORDER BY DESC | Malak Tarek Ahmed Mohamed
 -- TODO
 GO
-
+select firstname, lastname,Email,salary
+  from Employees
+  where Email like '%@test.com'
+  order by salary DESC;
 -- Task 8: SELECT #3: IN or BETWEEN | Farah Gamal Mohamed Abdelrahman
 -- TODO
 GO
@@ -156,7 +159,9 @@ GO
 -- Task 10: INNER JOIN | Malak Tarek Ahmed Mohamed
 -- TODO
 GO
-
+Select T.teamname,E.firstname, E.lastname
+  From Teams T
+  INNER JOIN Employees E on T.teamleaderID= E.EMloyeeID;
 -- Task 11: LEFT JOIN | Farah Gamal Mohamed Abdelrahman
 -- TODO
 GO
@@ -171,8 +176,12 @@ GO
 
 -- Task 14: JOIN of 3 tables | Malak Tarek Ahmed Mohamed
 -- TODO
+  
 GO
-
+SELECT P.project_name,T.title As Task_title, E.firstname,E.lastname
+  From projects P
+  INNER JOIN task T on P.project_ID= T.project_ID
+  INNER JOIN Employees E on T.assigned_to =E.employeeID;
 
 
 /* Part 4: Aggregation & Grouping */
