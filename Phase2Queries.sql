@@ -63,7 +63,7 @@ VALUES
 GO
 
 -- 5) projects
-INSERT INTO projects (project_name, client_id, team_id, [ start_date ], end_date, budget, [ status ])
+INSERT INTO projects (project_name, client_id, team_id, [start_date], end_date, budget, [status])
 VALUES
 ('database management system', 140, 1, '2026-08-01', '2026-12-31', 45000.00, 'active'),
 ('e-commerce website', 141, 2, '2026-10-01', '2027-03-31', 120000.00, 'active'),
@@ -73,7 +73,7 @@ VALUES
 GO
 
 -- 6) tasks
-INSERT INTO tasks (project_id, assigned_to, title, priority, [status], due_date)
+INSERT INTO tasks (project_id, assigned_to, title, [priority], [status], due_date)
 VALUES
 (1, 1, 'set up database server environment', 'high', 'done', '2026-09-15'),
 (1, 2, 'automate database deployment pipeline', 'high', 'in progress', '2026-11-05'),
@@ -118,7 +118,8 @@ GO
 GO
 
 -- Task 4: DELETE #2 with WHERE | Shahd Nehad Mohamed
--- TODO
+DELETE FROM Time_Logs
+WHERE notes IS NULL;
 GO
 
 
@@ -136,14 +137,16 @@ GO
 GO
 
 -- Task 7: SELECT #2: LIKE with ORDER BY DESC | Malak Tarek Ahmed Mohamed
--- TODO
-GO
 select firstname, lastname,Email,salary
   from Employees
   where Email like '%@test.com'
   order by salary DESC;
+GO
+
 -- Task 8: SELECT #3: IN or BETWEEN | Farah Gamal Mohamed Abdelrahman
--- TODO
+select id 
+from clients 
+where id between 140 and 155;
 GO
 
 
@@ -157,17 +160,23 @@ GO
 /* Part 3: Joins */
 
 -- Task 10: INNER JOIN | Malak Tarek Ahmed Mohamed
--- TODO
-GO
-Select T.teamname,E.firstname, E.lastname
+Select T.teamName,E.firstname, E.lastname
   From Teams T
-  INNER JOIN Employees E on T.teamleaderID= E.EMloyeeID;
+  INNER JOIN Employees E on T.teamLeaderID= E.EmployeeID;
+GO
+
 -- Task 11: LEFT JOIN | Farah Gamal Mohamed Abdelrahman
--- TODO
+select clients.id,clients.client_name,projects.project_name
+from clients
+left join projects
+on clients.id=projects.client_id;
 GO
 
 -- Task 12: RIGHT JOIN | Farah Gamal Mohamed Abdelrahman
--- TODO
+select clients.id,clients.client_name,projects.project_name
+from clients
+right join projects
+on clients.id = projects.client_id;
 GO
 
 -- Task 13: FULL OUTER JOIN | Amr Khaled Mohamed Abdelghany
@@ -175,14 +184,11 @@ GO
 GO
 
 -- Task 14: JOIN of 3 tables | Malak Tarek Ahmed Mohamed
--- TODO
-  
-GO
 SELECT P.project_name,T.title As Task_title, E.firstname,E.lastname
   From projects P
-  INNER JOIN task T on P.project_ID= T.project_ID
+  INNER JOIN tasks T on P.id= T.project_ID
   INNER JOIN Employees E on T.assigned_to =E.employeeID;
-
+GO
 
 /* Part 4: Aggregation & Grouping */
 
@@ -195,7 +201,8 @@ GO
 GO
 
 -- Task 17: AVG | Shahd Nehad Mohamed
--- TODO
+SELECT AVG(hoursWorked) AS [Average Hours Worked]
+FROM Time_Logs;
 GO
 
 -- Task 18: MAX | Sara Mostafa Ismail Mohamed
@@ -203,7 +210,9 @@ GO
 GO
 
 -- Task 19: MIN | Shahd Nehad Mohamed
--- TODO
+SELECT MIN(salary) AS [Lowest Salary]
+FROM Employees
+WHERE is_active = 1;
 GO
 
 -- Task 20: GROUP BY | Sara Mostafa Ismail Mohamed
@@ -223,7 +232,21 @@ GO
 GO
 
 -- Task 23: View with JOIN or GROUP BY: vw_ProjectDetails | Shahd Nehad Mohamed
--- TODO
+CREATE VIEW vw_ProjectDetails AS
+SELECT 
+    p.id AS [Project ID],
+    p.project_name AS [Project Name],
+    c.client_name AS [Client Name],
+    t.teamName AS [Team Name],
+    p.budget AS [Budget],
+    p.[status] AS [Status],
+    COUNT(tk.id) AS [Total Tasks]
+FROM projects p
+INNER JOIN clients c ON p.client_id = c.id
+INNER JOIN TEAMS t ON p.team_id = t.teamID
+LEFT JOIN tasks tk ON p.id = tk.project_id
+GROUP BY 
+    p.id, p.project_name, c.client_name, t.teamName, p.budget, p.[status];
 GO
 
 -- SELECT FROM VIEW:

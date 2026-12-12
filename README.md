@@ -38,7 +38,7 @@ The project contains 3 SQL files in the     folder:
 
 - `CreateDatabase.sql`: Database storage files configuration.
 - `CreateTables.sql`: Creates the seven tables.
-- `Phase2_Queries.sql`: The Phase 2 script (Parts 1 to 5).
+- `Phase2Queries.sql`: The Phase 2 script (Parts 1 to 5).
 
 The `design` folder contains the ERD and Mapping Diagram images.
 The `screenshots` folder contains the screenshots of the Phase 2 query results.
