@@ -109,6 +109,9 @@ GO
 
 -- Task 2: UPDATE #2 with WHERE | Sara Mostafa Ismail Mohamed
 -- TODO
+UPDATE Employees
+SET salary = 10000
+WHERE EmployeeID = 4;
 GO
 
 
@@ -207,6 +210,8 @@ GO
 
 -- Task 18: MAX | Sara Mostafa Ismail Mohamed
 -- TODO
+SELECT MAX(budget) AS [Highest Project Budget]
+FROM Projects;
 GO
 
 -- Task 19: MIN | Shahd Nehad Mohamed
@@ -217,6 +222,10 @@ GO
 
 -- Task 20: GROUP BY | Sara Mostafa Ismail Mohamed
 -- TODO
+SELECT project_id, COUNT(*) AS [Total Tasks]
+FROM Tasks
+GROUP BY project_id;
+
 GO
 
 -- Task 21: HAVING | Omar Mohamed Salah Eldin Awad
@@ -257,4 +266,5 @@ GO
 -- DROP one VIEW:
 -- Task 25: DROP VIEW vw_ActiveEmployees | Sara Mostafa Ismail Mohamed
 -- TODO
+  DROP VIEW vw_ActiveEmployees;
 GO
