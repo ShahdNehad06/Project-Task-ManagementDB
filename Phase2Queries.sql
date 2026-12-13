@@ -118,6 +118,10 @@ GO
 -- DELETE statements:
 -- Task 3: DELETE #1 with WHERE | Omar Mohamed Salah Eldin Awad
 -- TODO
+DELETE FROM tasks
+WHERE [status] = 'to do'
+  AND [priority] = 'low'
+  AND assigned_to IS NULL;
 GO
 
 -- Task 4: DELETE #2 with WHERE | Shahd Nehad Mohamed
@@ -129,6 +133,10 @@ GO
 -- TRUNCATE statement
 -- Task 5: TRUNCATE on a copy table | Amr Khaled Mohamed Abdelghany
 -- TODO
+SELECT * INTO Projects_Copy
+FROM projects;
+
+TRUNCATE TABLE Projects_Copy;
 GO
 
 
@@ -184,6 +192,14 @@ GO
 
 -- Task 13: FULL OUTER JOIN | Amr Khaled Mohamed Abdelghany
 -- TODO
+SELECT c.id AS [Client ID],
+       c.client_name AS [Client Name],
+       p.id AS [Project ID],
+       p.project_name AS [Project Name],
+       p.[status] AS [Project Status]
+FROM clients c
+FULL OUTER JOIN projects p
+    ON c.id = p.client_id;
 GO
 
 -- Task 14: JOIN of 3 tables | Malak Tarek Ahmed Mohamed
@@ -201,6 +217,8 @@ GO
 
 -- Task 16: SUM | Omar Mohamed Salah Eldin Awad
 -- TODO
+SELECT SUM(hoursWorked) AS [Total Hours Worked]
+FROM Time_Logs;
 GO
 
 -- Task 17: AVG | Shahd Nehad Mohamed
@@ -230,6 +248,10 @@ GO
 
 -- Task 21: HAVING | Omar Mohamed Salah Eldin Awad
 -- TODO
+SELECT taskID, SUM(hoursWorked) AS [Total Task Hours]
+FROM Time_Logs
+GROUP BY taskID
+HAVING SUM(hoursWorked) > 6.00;
 GO
 
 
@@ -238,6 +260,16 @@ GO
 
 -- Task 22: View on a single table: vw_ActiveEmployees | Amr Khaled Mohamed Abdelghany
 -- TODO
+CREATE VIEW vw_ActiveEmployees AS
+SELECT EmployeeID,
+       firstname,
+       lastname,
+       Email,
+       job_title,
+       salary,
+       hire_date
+FROM Employees
+WHERE is_active = 1;
 GO
 
 -- Task 23: View with JOIN or GROUP BY: vw_ProjectDetails | Shahd Nehad Mohamed
@@ -261,6 +293,8 @@ GO
 -- SELECT FROM VIEW:
 -- Task 24: SELECT from both views | Omar Mohamed Salah Eldin Awad
 -- TODO
+SELECT * FROM vw_ActiveEmployees;
+SELECT * FROM vw_ProjectDetails;
 GO
 
 -- DROP one VIEW:
