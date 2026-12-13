@@ -105,6 +105,9 @@ GO
 -- UPDATE statements:
 -- Task 1: UPDATE #1 with WHERE | Abdullah Shady
 -- TODO
+UPDATE tasks
+SET [status] = 'done'
+WHERE id = 3;
 GO
 
 -- Task 2: UPDATE #2 with WHERE | Sara Mostafa Ismail Mohamed
@@ -145,6 +148,11 @@ GO
 
 -- Task 6: SELECT #1: AND / OR with ORDER BY ASC | Abdullah Shady
 -- TODO
+SELECT id, title, [priority], [status], due_date
+ FROM tasks
+ WHERE ([priority] = 'high' OR [priority] = 'medium')
+ AND [status] <> 'done'
+ ORDER BY due_date ASC;
 GO
 
 -- Task 7: SELECT #2: LIKE with ORDER BY DESC | Malak Tarek Ahmed Mohamed
@@ -164,6 +172,10 @@ GO
 -- Subqueries:
 -- Task 9: Subquery | Abdullah Shady
 -- TODO
+SELECT firstname, lastname, job_title, salary
+ FROM Employees
+ WHERE salary > (SELECT AVG(salary) FROM Employees)
+ ORDER BY salary DESC; 
 GO
 
 
@@ -213,6 +225,9 @@ GO
 
 -- Task 15: COUNT | Abdullah Shady
 -- TODO
+SELECT COUNT(*) AS [Total Active Projects]
+ FROM projects
+ WHERE [status] = 'active';  
 GO
 
 -- Task 16: SUM | Omar Mohamed Salah Eldin Awad
